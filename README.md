@@ -8,7 +8,7 @@ Version **FR** 👉🏽 **[here](translate/README-fr.md)**
 
 ## Contribute 🤝🏽
 
-Also want to add a command that you find useful ?  
+Also want to add a command that you find useful?
 Feel free to **[fork](https://github.com/daoodaba975/git.jafewoul/fork)** the project to add your contribution ✨
 
 ### Configure your name and email
@@ -29,9 +29,7 @@ git switch -c new_branch
 ### Delete a branch present on the remote repo
 
 ```properties
-git push origin --delete
-# after
-name_of_my_remote_branch
+git push origin --delete name_of_my_remote_branch
 ```
 
 ### Rename an existing branch
@@ -82,7 +80,7 @@ git log -N
 ### Displays a set of commits according to a date slice
 
 ```properties
-# date in DD/MM/YYYY format
+# date in YYYY-MM-DD format
 git log --since=date --until=date
 ```
 
@@ -99,24 +97,24 @@ git shortlog
 gitk
 ```
 
-### Undo last commit (soft)
+### Undo the last commit (soft)
 
 ```properties
-# only the commit is removed from Git, your files remain modified
-git reset HEAD^
+# remove the last commit but keep all changes staged
+git reset --soft HEAD^
 ```
 
-### Undo before last commit
+### Undo the last two commits (soft)
 
 ```properties
-# only the commit is removed from Git, your files remain modified
-git reset HEAD^^
+# remove the last two commits but keep all changes staged
+git reset --soft HEAD~2
 ```
 
-### Undo commits and lose all changes (hard)
+### Undo commits and discard all changes (hard)
 
 ```properties
-# this will unconfirm all your work
+# discard changes and move HEAD back by one commit
 git reset --hard HEAD^
 ```
 
@@ -133,3 +131,83 @@ git grep "hello"
 # detects and reports corrupted objects or broken links in the repository
 git fsck
 ```
+
+### Temporarily save your changes with a message
+
+```properties
+git stash push -m "work in progress"
+```
+
+Save tracked changes temporarily with a descriptive message. Untracked files are not included by default.
+
+### List all stashes
+
+```properties
+git stash list
+```
+
+Display the list of saved stashes.
+
+### Restore and remove the latest stash
+
+```properties
+git stash pop
+```
+
+Restore the latest stash and remove it from the stash list if the restoration succeeds.
+
+### Show staged changes
+
+```properties
+git diff --staged
+```
+
+Display changes that are staged and ready to be committed.
+
+### Show the latest commit
+
+```properties
+git show HEAD
+```
+
+Display details of the latest commit, including its changes.
+
+### Show who changed each line of a file
+
+```properties
+git blame my_file
+```
+
+Display the author and commit responsible for each line of a file.
+
+### Display the reference history
+
+```properties
+git reflog
+```
+
+Show the history of changes to HEAD in the local repository.
+
+### Apply a specific commit to the current branch
+
+```properties
+git cherry-pick commit_hash
+```
+
+Apply the changes introduced by a specific commit to the current branch.
+
+### Revert a specific commit
+
+```properties
+git revert commit_hash
+```
+
+Create a new commit that reverses the changes introduced by another commit.
+
+### Work on multiple branches simultaneously
+
+```properties
+git worktree add ../other-folder other-branch
+```
+
+Create another working directory linked to the same repository, allowing you to work on multiple branches simultaneously.
